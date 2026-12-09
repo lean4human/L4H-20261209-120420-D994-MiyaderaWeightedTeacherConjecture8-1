@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_n$ be the set of length-$n$ words $\\varepsilon\\in\\{-1,1\\}^n$ with no three consecutive equal entries.",
+      "id": "admissible-words",
+      "lean_fragment": "def miyaderaAdmissible {n : ℕ} (q : Fin n → Bool) : Prop :=\n  ¬ [true, true, true] <:+: List.ofFn q ∧\n  ¬ [false, false, false] <:+: List.ofFn q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d(\\varepsilon)=\\sum_{j=1}^n\\varepsilon_j$ and $K_n=\\{\\varepsilon\\in A_n:d(\\varepsilon)>0\\}$.",
+      "id": "positive-surplus",
+      "lean_fragment": "def miyaderaSurplus {n : ℕ} (q : Fin n → Bool) : ℤ :=\n  ∑ i : Fin n, if q i then 1 else -1\n\ndef miyaderaKeys (n : ℕ) : Finset (Fin n → Bool) := by\n  letI : DecidablePred (@miyaderaAdmissible n) := fun q => miyaderaDecidableAdmissible q\n  exact Finset.univ.filter fun q => miyaderaAdmissible q ∧ 0 < miyaderaSurplus q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every nonnegative weight $w$ on the positive integers with $w(d)>0$ for some positive integer $d$",
+      "id": "weight-domain",
+      "lean_fragment": "∀ w : ℕ → ℝ, (∀ d, 0 < d → 0 ≤ w d) → (∃ d, 0 < d ∧ w d ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_i^w(n)=\\sum_{\\varepsilon\\in K_n}w(d(\\varepsilon))\\varepsilon_i.",
+      "id": "signed-marginal",
+      "lean_fragment": "def miyaderaSign (b : Bool) : ℝ := if b then 1 else -1\n\nnoncomputable def miyaderaMarginal {n : ℕ} (w : ℕ → ℝ) (i : Fin n) : ℝ :=\n  ∑ q ∈ miyaderaKeys n, w (miyaderaSurplus q).toNat * miyaderaSign (q i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A teacher with weight $w$ samples $\\varepsilon\\in K_n$ with probability proportional to $w(d(\\varepsilon))$.",
+      "id": "normalized-expectation",
+      "lean_fragment": "noncomputable def miyaderaTotalWeight (w : ℕ → ℝ) (n : ℕ) : ℝ :=\n  ∑ q ∈ miyaderaKeys n, w (miyaderaSurplus q).toNat\n\nnoncomputable def miyaderaWeightedScore {n : ℕ} (w : ℕ → ℝ) (g : Fin n → Bool) : ℝ :=\n  ∑ q ∈ miyaderaKeys n, w (miyaderaSurplus q).toNat * ∑ i : Fin n, (if q i = g i then 1 else 0)\n\nnoncomputable def miyaderaExpectedScore {n : ℕ} (w : ℕ → ℝ) (g : Fin n → Bool) : ℝ :=\n  miyaderaWeightedScore w g / miyaderaTotalWeight w n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 7$, pattern (1) guesses $-1$ at the one-based positions $3$ and $n-2$, and $1$ elsewhere.",
+      "id": "pattern",
+      "lean_fragment": "def miyaderaPattern (n : ℕ) : Fin n → Bool :=\n  fun i => decide (i.val ≠ 2 ∧ i.val ≠ n - 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a threshold $N(w)\\ge 7$ such that at every length $n\\ge N(w)$ with $D_i^w(n)\\ne 0$ for some $i$",
+      "id": "eventual-eligibility",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n → 7 ≤ n →\n      (∃ i : Fin n, miyaderaMarginal w i ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pattern (1) maximizes the expected number of correct guesses among all words in $\\{-1,1\\}^n$.",
+      "id": "weak-maximality",
+      "lean_fragment": "∀ g : Fin n → Bool, miyaderaExpectedScore w g ≤ miyaderaExpectedScore w (miyaderaPattern n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2aae57102db0ae66438ab3b9bcea6cec1a5ea65c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states eventual weak maximality of pattern (1) across all nonnegative, nonzero weights, conditional at each length on a nonzero signed marginal.",
+      "credit": "Ryohei Miyadera poses Conjecture 8.1 in arXiv:2612.00079v1, §8, printed page 12. His paper credits S. Kohno with the uniform-weight theorem, gives its own computer-assisted proof in Theorem 7.1 and establishes the proportional case in Corollary 5.2.",
+      "motivation": "Determine whether the guessing pattern proved for uniform and proportional sampling persists eventually under every nonnegative reweighting by surplus.",
+      "statement": "Let $A_n$ be the set of length-$n$ words $\\varepsilon\\in\\{-1,1\\}^n$ with no three consecutive equal entries. Write $d(\\varepsilon)=\\sum_{j=1}^n\\varepsilon_j$ and $K_n=\\{\\varepsilon\\in A_n:d(\\varepsilon)>0\\}$. A teacher with weight $w$ samples $\\varepsilon\\in K_n$ with probability proportional to $w(d(\\varepsilon))$. Define the signed marginal at position $i$ by\n$$\nD_i^w(n)=\\sum_{\\varepsilon\\in K_n}w(d(\\varepsilon))\\varepsilon_i.\n$$\n\nFor $n\\ge 7$, pattern (1) guesses $-1$ at the one-based positions $3$ and $n-2$, and $1$ elsewhere. Prove or disprove that for every nonnegative weight $w$ on the positive integers with $w(d)>0$ for some positive integer $d$, there is a threshold $N(w)\\ge 7$ such that at every length $n\\ge N(w)$ with $D_i^w(n)\\ne 0$ for some $i$, pattern (1) maximizes the expected number of correct guesses among all words in $\\{-1,1\\}^n$.",
+      "title": "Miyadera’s Conjecture 8.1 on eventual optimality for weighted teachers"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留对所有非负且不恒为零的权重的全称量词，并在各个存在非零带符号边际量的充分大长度上要求模式 (1) 达到期望分数的最大值。",
+      "credit": "Ryohei Miyadera 在 arXiv:2612.00079v1 第 8 节印刷第 12 页提出猜想 8.1。他将均匀情形归功于 S. Kohno，在定理 7.1 给出该情形的计算机辅助证明，在推论 5.2 证明比例情形。",
+      "motivation": "判断均匀抽样和比例抽样中已证最优的猜法，在任意按盈余赋予非负权重时是否最终仍然最优。",
+      "statement": "令 $A_n$ 为所有长度为 $n$ 且没有三个连续相同项的符号词 $\\varepsilon\\in\\{-1,1\\}^n$。记 $d(\\varepsilon)=\\sum_{j=1}^n\\varepsilon_j$，并令 $K_n=\\{\\varepsilon\\in A_n:d(\\varepsilon)>0\\}$。权重为 $w$ 的教师从 $K_n$ 中抽取答案，抽取 $\\varepsilon$ 的概率与 $w(d(\\varepsilon))$ 成正比。第 $i$ 个位置的带符号边际量为\n$$\nD_i^w(n)=\\sum_{\\varepsilon\\in K_n}w(d(\\varepsilon))\\varepsilon_i.\n$$\n\n当 $n\\ge 7$ 时，模式 (1) 在从 1 起编号的第 $3$ 和第 $n-2$ 个位置猜 $-1$，其余位置猜 $1$。证明或否证如下命题。对正整数上的每个非负权重 $w$，若存在正整数 $d$ 使 $w(d)>0$，则存在阈值 $N(w)\\ge 7$，使得每当 $n\\ge N(w)$ 且至少有一个 $i$ 满足 $D_i^w(n)\\ne 0$ 时，模式 (1) 在所有 $\\{-1,1\\}^n$ 中使猜对题数的期望最大。",
+      "title": "加权教师猜题策略的最终最优性（Miyadera 猜想 8.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120420-D994-MiyaderaWeightedTeacherConjecture8-1",
+  "review_scope": {
+    "boundary_cases": "The first covered length is seven, both lower bounds are nonstrict, and zero individual marginals allow ties without excluding the length.",
+    "correspondence": {
+      "conclusion": "For every such weight one threshold suffices for every eligible length, and the expected score of each guess is at most that of pattern (1).",
+      "correspondence": "Restricting the Lean weight to positive indices recovers the source domain, which admits arbitrary extension at zero. Replacing N by max(N, 7) recovers the manuscript threshold. A nonzero marginal makes the denominator positive.",
+      "definitions": "Boolean words encode the two signs. The sampled finite set uses Definition 2.1 and positive surplus. Finite sums express equation (2), the total weight and the normalized expected number of correct guesses.",
+      "hypotheses": "Every weight value on a positive integer is nonnegative and at least one is positive. At each tested length there is at least one nonzero marginal.",
+      "reviewer": "site-review-DKKjzYn--HOgEGKZOLHUZvBAfDQVYuTbwR94Thd_irc",
+      "scope": "The target covers the full arbitrary-weight conjecture. Remark 8.2 varies the forbidden run length under uniform sampling and has a separate statement.",
+      "source_statement": "Miyadera’s Conjecture 8.1 in §8, printed page 12, states eventual optimality of pattern (1) for every nonnegative weight that is nonzero somewhere, at lengths with at least one nonzero signed marginal."
+    },
+    "dependencies": "Pattern (1), Definition 2.1, the weighted sampling rule and equation (2) supply the mathematical definitions. The Lean target uses Mathlib finite sums, finite word enumeration and list infix.",
+    "domains": "Lengths and threshold are naturals, words are Fin n → Bool and surplus is integral. Weights, marginals and expected scores are real.",
+    "nonvacuity": "Constant weight one satisfies the weight hypotheses and Theorem 7.1 gives nonzero marginals at every length n ≥ 7.",
+    "preparer": "site-publication-2aae57102db0ae66438ab3b9bcea6cec1a5ea65c",
+    "reviewer": "site-review-DKKjzYn--HOgEGKZOLHUZvBAfDQVYuTbwR94Thd_irc",
+    "source_sha256": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60",
+    "target_digest": "166082595a1e2ff4802d563c81605533e967000dc9b5cf86d6d1c3120f3b92c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryohei Miyadera"
+    ],
+    "locator": "arXiv:2612.00079v1. §8, Conjecture 8.1, printed p. 12. Pattern (1) is in §1, p. 1. Definition 2.1 and the sampling rule are in §2, p. 2. Equation (2) is in §2.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Ryohei Miyadera posed Conjecture 8.1. The paper credits S. Kohno with the uniform-weight theorem and establishes the proportional-weight case in Corollary 5.2.",
+    "revision": "2aae57102db0ae66438ab3b9bcea6cec1a5ea65c",
+    "sha256": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60"
+  },
+  "source_digest": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60",
+  "sources": {
+    "README.md": {
+      "sha256": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.Order.BigOperators.Ring.Finset\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.List.OfFn\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\n\nopen scoped BigOperators\n\ndef miyaderaAdmissible {n : ℕ} (q : Fin n → Bool) : Prop :=\n  ¬ [true, true, true] <:+: List.ofFn q ∧\n  ¬ [false, false, false] <:+: List.ofFn q\n\ndef miyaderaDecidableAdmissible {n : ℕ} (q : Fin n → Bool) :\n    Decidable (miyaderaAdmissible q) := by\n  unfold miyaderaAdmissible\n  infer_instance\n\ndef miyaderaSurplus {n : ℕ} (q : Fin n → Bool) : ℤ :=\n  ∑ i : Fin n, if q i then 1 else -1\n\ndef miyaderaKeys (n : ℕ) : Finset (Fin n → Bool) := by\n  letI : DecidablePred (@miyaderaAdmissible n) := fun q => miyaderaDecidableAdmissible q\n  exact Finset.univ.filter fun q => miyaderaAdmissible q ∧ 0 < miyaderaSurplus q\n\ndef miyaderaSign (b : Bool) : ℝ := if b then 1 else -1\n\nnoncomputable def miyaderaMarginal {n : ℕ} (w : ℕ → ℝ) (i : Fin n) : ℝ :=\n  ∑ q ∈ miyaderaKeys n, w (miyaderaSurplus q).toNat * miyaderaSign (q i)\n\nnoncomputable def miyaderaTotalWeight (w : ℕ → ℝ) (n : ℕ) : ℝ :=\n  ∑ q ∈ miyaderaKeys n, w (miyaderaSurplus q).toNat\n\nnoncomputable def miyaderaWeightedScore {n : ℕ} (w : ℕ → ℝ) (g : Fin n → Bool) : ℝ :=\n  ∑ q ∈ miyaderaKeys n, w (miyaderaSurplus q).toNat * ∑ i : Fin n, (if q i = g i then 1 else 0)\n\nnoncomputable def miyaderaExpectedScore {n : ℕ} (w : ℕ → ℝ) (g : Fin n → Bool) : ℝ :=\n  miyaderaWeightedScore w g / miyaderaTotalWeight w n\n\ndef miyaderaPattern (n : ℕ) : Fin n → Bool :=\n  fun i => decide (i.val ≠ 2 ∧ i.val ≠ n - 3)\n\n/-- Ryohei Miyadera, arXiv:2612.00079v1, §8, Conjecture 8.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ w : ℕ → ℝ, (∀ d, 0 < d → 0 ≤ w d) → (∃ d, 0 < d ∧ w d ≠ 0) →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 7 ≤ n →\n      (∃ i : Fin n, miyaderaMarginal w i ≠ 0) →\n      ∀ g : Fin n → Bool, miyaderaExpectedScore w g ≤ miyaderaExpectedScore w (miyaderaPattern n)\n",
+    "state": "preparing",
+    "target_digest": "166082595a1e2ff4802d563c81605533e967000dc9b5cf86d6d1c3120f3b92c8"
+  },
+  "target_id": "proposition"
+}

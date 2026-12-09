@@ -24,6 +24,30 @@
           "value": "这个猜想考察均匀模型和比例加权模型中的最终最优猜题模式，能否推广到任意按盈余加权的模型。"
         }
       },
+      "review": {
+        "boundary_cases": "The first covered length is seven, both lower bounds are nonstrict, and zero individual marginals allow ties without excluding the length.",
+        "correspondence": {
+          "conclusion": "For every such weight one threshold suffices for every eligible length, and the expected score of each guess is at most that of pattern (1).",
+          "correspondence": "Restricting the Lean weight to positive indices recovers the source domain, which admits arbitrary extension at zero. Replacing N by max(N, 7) recovers the manuscript threshold. A nonzero marginal makes the denominator positive.",
+          "definitions": "Boolean words encode the two signs. The sampled finite set uses Definition 2.1 and positive surplus. Finite sums express equation (2), the total weight and the normalized expected number of correct guesses.",
+          "hypotheses": "Every weight value on a positive integer is nonnegative and at least one is positive. At each tested length there is at least one nonzero marginal.",
+          "reviewer": "site-review-DKKjzYn--HOgEGKZOLHUZvBAfDQVYuTbwR94Thd_irc",
+          "scope": "The target covers the full arbitrary-weight conjecture. Remark 8.2 varies the forbidden run length under uniform sampling and has a separate statement.",
+          "source_statement": "Miyadera’s Conjecture 8.1 in §8, printed page 12, states eventual optimality of pattern (1) for every nonnegative weight that is nonzero somewhere, at lengths with at least one nonzero signed marginal."
+        },
+        "dependencies": "Pattern (1), Definition 2.1, the weighted sampling rule and equation (2) supply the mathematical definitions. The Lean target uses Mathlib finite sums, finite word enumeration and list infix.",
+        "domains": "Lengths and threshold are naturals, words are Fin n → Bool and surplus is integral. Weights, marginals and expected scores are real.",
+        "evidence": {
+          "audit_sha256": "cb0d9de7d981bc1c41eb7e0b0a49585b6a1f9ea8044552d8b7fd9020011433b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d756e1406afe2d374458a04c0417978c9bf326e05a527b24efd28dc09cdbc880"
+        },
+        "nonvacuity": "Constant weight one satisfies the weight hypotheses and Theorem 7.1 gives nonzero marginals at every length n ≥ 7.",
+        "preparer": "site-publication-2aae57102db0ae66438ab3b9bcea6cec1a5ea65c",
+        "reviewer": "site-review-DKKjzYn--HOgEGKZOLHUZvBAfDQVYuTbwR94Thd_irc",
+        "source_sha256": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60",
+        "target_digest": "166082595a1e2ff4802d563c81605533e967000dc9b5cf86d6d1c3120f3b92c8"
+      },
       "source": {
         "authors": [
           "Ryohei Miyadera"
@@ -34,7 +58,7 @@
         "revision": "2aae57102db0ae66438ab3b9bcea6cec1a5ea65c",
         "sha256": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "166082595a1e2ff4802d563c81605533e967000dc9b5cf86d6d1c3120f3b92c8"
     }
   }

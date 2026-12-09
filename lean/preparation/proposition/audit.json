@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lists of length below three contain neither infix. Longer runs are excluded because they contain a triple.",
+      "clause": "admissible-words",
+      "conclusion": "The two negated contiguous infix tests express exactly the exclusion of every constant triple.",
+      "definitions": "Bool represents the two signs and List.ofFn enumerates the entries in increasing order.",
+      "dependencies": "Mathlib list infix uses contiguous factors. The decidability definition computes the two tests on finite lists.",
+      "hypotheses": "A triple of equal entries must be either three true entries or three false entries.",
+      "nonvacuity": "The length-seven word T F T F T F T passes both infix tests.",
+      "quantifiers": "For each length n the predicate accepts a word indexed by the full set Fin n.",
+      "scope_and_credit": "Definition 2.1 and habit (i) in Miyadera’s paper give the admissible class on printed pages 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A surplus of zero or below is excluded before conversion to a natural weight index.",
+      "clause": "positive-surplus",
+      "conclusion": "Finset.univ followed by the conjunction filter gives exactly the sampled set K_n.",
+      "definitions": "Each true entry contributes one and each false entry contributes minus one. The sum is the difference of the two counts.",
+      "dependencies": "Finite function enumeration supplies each word once. Integer addition retains the signed surplus until the positivity test.",
+      "hypotheses": "A sampled key must pass the no-triple test and have strictly positive integer surplus.",
+      "nonvacuity": "The admissible alternating length-seven word beginning and ending with true has surplus one and belongs to K_7.",
+      "quantifiers": "The integer surplus is summed over every position and the filter visits all Boolean words of length n.",
+      "scope_and_credit": "Miyadera defines surplus and the two teacher habits in §2 and restricts weighted sampling to this set in §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A weight may vanish on any subset of positive inputs as long as one positive input has nonzero weight. Its value at zero is arbitrary.",
+      "clause": "weight-domain",
+      "conclusion": "The theorem is required for every weight satisfying the exact two source conditions.",
+      "definitions": "Every function on positive integers extends to the Lean domain ℕ. All weights used in sums have positive indices.",
+      "dependencies": "The positive-surplus filter ensures Int.toNat retains each weight index and never uses the extra index zero.",
+      "hypotheses": "Pointwise nonnegativity on positive inputs makes a nonzero witness equivalent to a strictly positive witness.",
+      "nonvacuity": "The uniform and proportional weights both satisfy the two conditions with positive witness d = 1.",
+      "quantifiers": "The outer binder ranges over every real-valued weight on the naturals and both conditions quantify only over positive inputs.",
+      "scope_and_credit": "Section 2.1 gives the domain and sign restriction. Conjecture 8.1 on printed page 12 adds the nonzero requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exact cancellation gives a zero marginal. The definition permits such cancellation even at an eligible length.",
+      "clause": "signed-marginal",
+      "conclusion": "The unnormalized sum is precisely equation (2) and its sign determines the preferred answer at that coordinate.",
+      "definitions": "The real sign of a Boolean is +1 for true and −1 for false, so each summand is its weight times its coordinate sign.",
+      "dependencies": "The definition uses the sampled finite set, its surplus and the embedding of the sign values into ℝ.",
+      "hypotheses": "Only positive-surplus admissible words appear, so evaluating the weight after Int.toNat preserves the source index.",
+      "nonvacuity": "At n = 7 with constant weight one, the first marginal is positive by Theorem 7.1 and supplies an eligible length.",
+      "quantifiers": "Each valid coordinate has its own sum over all sampled keys at the same length and for the same weight.",
+      "scope_and_credit": "Equation (2) and the subsequent sign rule appear in Miyadera’s §2.1 on printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Where all sampled weights vanish, the nonzero-marginal guard fails. The Lean real division convention at zero creates no obligation there.",
+      "clause": "normalized-expectation",
+      "conclusion": "Dividing by the positive total realizes the probability proportional to the sampled weight and the expected number of matches.",
+      "definitions": "The inner indicator sum counts correct guesses. The outer weighted sum divided by the total weight is its expectation.",
+      "dependencies": "The total is a finite sum of sampled weights. If it were zero, nonnegativity would force each summand and therefore every marginal to vanish.",
+      "hypotheses": "Every sampled weight is nonnegative. A nonzero signed marginal forces at least one strictly positive sampled weight.",
+      "nonvacuity": "At n = 7 and uniform weight one the alternating admissible key with surplus one contributes positive weight to the normalization.",
+      "quantifiers": "The formula applies to each guess word and sums over all sampled keys and each coordinate of each key.",
+      "scope_and_credit": "The probability rule comes from §2.1 on printed page 2 and the objective is the expected number of correct guesses introduced on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 7 the false guesses occur at positions 3 and 5, with one true guess between them.",
+      "clause": "pattern",
+      "conclusion": "The conjunction returns false at exactly those two coordinates and true at each other coordinate.",
+      "definitions": "The one-based indices 3 and n−2 become zero-based values 2 and n−3.",
+      "dependencies": "The index translation uses Fin values and the n ≥ 7 condition avoids underflow in n−3.",
+      "hypotheses": "The comparison is required at n ≥ 7, where both displayed indices belong to the word and are distinct.",
+      "nonvacuity": "At n = 11 the definition gives TTFTTTTTFTT, matching the example in the introduction.",
+      "quantifiers": "For every covered length the pattern defines one Boolean guess at each coordinate of Fin n.",
+      "scope_and_credit": "Pattern (1) in Miyadera’s §1 gives the two positions explicitly for n ≥ 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths whose marginals all vanish are skipped. Individual ties at a length with another nonzero marginal stay within scope.",
+      "clause": "eventual-eligibility",
+      "conclusion": "The maximization obligation applies to every eligible length at or above the weight-specific threshold.",
+      "definitions": "A length is eligible when its coordinate marginal function has at least one nonzero value.",
+      "dependencies": "The quantifier over Fin n makes the guard local to the tested length and uses the same marginal as equation (2).",
+      "hypotheses": "The two lower bounds give exactly the range n ≥ max(N, 7), which yields the README threshold by replacing N with that maximum.",
+      "nonvacuity": "Uniform weight gives nonzero marginals at all lengths n ≥ 7 by Theorem 7.1, so the condition can hold arbitrarily far out.",
+      "quantifiers": "One threshold is chosen after the weight and before the binders for lengths, coordinates and competing guesses.",
+      "scope_and_credit": "The threshold and nonzero condition are from Conjecture 8.1. The lower bound seven comes from the range of pattern (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero marginal, flipping the corresponding guess gives an equal expectation. The weak inequality allows this tie.",
+      "clause": "weak-maximality",
+      "conclusion": "The direction places the expected score of every competing guess below or equal to that of pattern (1).",
+      "definitions": "Weak inequality of normalized expected scores expresses membership in the set of maximizing guess words.",
+      "dependencies": "Linearity of finite expectations makes the two coordinate choices differ by the signed marginal divided by the total weight.",
+      "hypotheses": "The restrictions on sampled keys govern the expectation. Every sign word is available as a guess.",
+      "nonvacuity": "If a coordinate with nonzero marginal is guessed against its sign, changing only that entry gives a strict improvement under positive normalization.",
+      "quantifiers": "The last binder compares the pattern to every Boolean guess at each eligible length and fixed weight.",
+      "scope_and_credit": "Conjecture 8.1 supplies the positive statement. Its intended optimality allows ties by the rule following equation (2).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d756e1406afe2d374458a04c0417978c9bf326e05a527b24efd28dc09cdbc880",
+  "repository": "lean4human/L4H-20261209-120420-D994-MiyaderaWeightedTeacherConjecture8-1",
+  "reviewer_operation": "site-review-DKKjzYn--HOgEGKZOLHUZvBAfDQVYuTbwR94Thd_irc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the full positive conjecture from Miyadera’s printed page 12 with the key space of Definition 2.1, the positive surplus habit, the weighted sampling and signed marginal of §2.1, and the pattern from §1. Each positive-index weight is represented with an arbitrary value at zero, which the sample never uses. The threshold depends on the weight and can absorb the explicit n ≥ 7 bound. A nonzero marginal guarantees positive normalization and a weak comparison against all guess words implements optimality with individual ties allowed. The uniform and proportional theorems have separate credit, and Remark 8.2 changes the run restriction and lies outside this target.",
+  "source_digest": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60",
+  "target_id": "proposition"
+}
