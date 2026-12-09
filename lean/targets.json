@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120420-D994-MiyaderaWeightedTeacherConjecture8-1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_n$ be the set of length-$n$ words $\\varepsilon\\in\\{-1,1\\}^n$ with no three consecutive equal entries. Write $d(\\varepsilon)=\\sum_{j=1}^n\\varepsilon_j$ and $K_n=\\{\\varepsilon\\in A_n:d(\\varepsilon)>0\\}$. A teacher with weight $w$ samples $\\varepsilon\\in K_n$ with probability proportional to $w(d(\\varepsilon))$. Define the signed marginal at position $i$ by\n$$\nD_i^w(n)=\\sum_{\\varepsilon\\in K_n}w(d(\\varepsilon))\\varepsilon_i.\n$$\n\nFor $n\\ge 7$, pattern (1) guesses $-1$ at the one-based positions $3$ and $n-2$, and $1$ elsewhere. Prove or disprove that for every nonnegative weight $w$ on the positive integers with $w(d)>0$ for some positive integer $d$, there is a threshold $N(w)\\ge 7$ such that at every length $n\\ge N(w)$ with $D_i^w(n)\\ne 0$ for some $i$, pattern (1) maximizes the expected number of correct guesses among all words in $\\{-1,1\\}^n$.",
+          "title": "Miyadera’s Conjecture 8.1 on eventual optimality for weighted teachers",
+          "value": "The conjecture asks whether an eventually optimal guessing pattern for the uniform and proportional models remains optimal under every reweighting by surplus."
+        },
+        "zh": {
+          "statement": "令 $A_n$ 为所有长度为 $n$ 且没有三个连续相同项的符号词 $\\varepsilon\\in\\{-1,1\\}^n$。记 $d(\\varepsilon)=\\sum_{j=1}^n\\varepsilon_j$，并令 $K_n=\\{\\varepsilon\\in A_n:d(\\varepsilon)>0\\}$。权重为 $w$ 的教师从 $K_n$ 中抽取答案，抽取 $\\varepsilon$ 的概率与 $w(d(\\varepsilon))$ 成正比。第 $i$ 个位置的带符号边际量为\n$$\nD_i^w(n)=\\sum_{\\varepsilon\\in K_n}w(d(\\varepsilon))\\varepsilon_i.\n$$\n\n当 $n\\ge 7$ 时，模式 (1) 在从 1 起编号的第 $3$ 和第 $n-2$ 个位置猜 $-1$，其余位置猜 $1$。证明或否证如下命题。对正整数上的每个非负权重 $w$，若存在正整数 $d$ 使 $w(d)>0$，则存在阈值 $N(w)\\ge 7$，使得每当 $n\\ge N(w)$ 且至少有一个 $i$ 满足 $D_i^w(n)\\ne 0$ 时，模式 (1) 在所有 $\\{-1,1\\}^n$ 中使猜对题数的期望最大。",
+          "title": "加权教师猜题策略的最终最优性（Miyadera 猜想 8.1）",
+          "value": "这个猜想考察均匀模型和比例加权模型中的最终最优猜题模式，能否推广到任意按盈余加权的模型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryohei Miyadera"
+        ],
+        "locator": "arXiv:2612.00079v1. §8, Conjecture 8.1, printed p. 12. Pattern (1) is in §1, p. 1. Definition 2.1 and the sampling rule are in §2, p. 2. Equation (2) is in §2.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Ryohei Miyadera posed Conjecture 8.1. The paper credits S. Kohno with the uniform-weight theorem and establishes the proportional-weight case in Corollary 5.2.",
+        "revision": "2aae57102db0ae66438ab3b9bcea6cec1a5ea65c",
+        "sha256": "1798f6cba6722d856513c3be664706cc5049fb668b7abd0729a1fd35dc98bb60"
+      },
+      "state": "preparing",
+      "target_digest": "166082595a1e2ff4802d563c81605533e967000dc9b5cf86d6d1c3120f3b92c8"
+    }
+  }
 }
